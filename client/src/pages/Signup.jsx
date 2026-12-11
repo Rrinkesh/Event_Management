@@ -112,14 +112,21 @@ export default function Signup() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-10">
-      <form onSubmit={handleSubmit} noValidate className="w-full max-w-md space-y-4 rounded-2xl bg-white p-6 shadow-sm sm:p-8">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-indigo-50/40 to-violet-50/60 px-4 py-10">
+      <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-indigo-200/30 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-violet-200/30 blur-3xl" />
+      <form onSubmit={handleSubmit} noValidate className="relative w-full max-w-md space-y-4 rounded-2xl bg-white p-6 shadow-xl shadow-slate-200/60 ring-1 ring-slate-200/75 sm:p-8">
         <div>
-          <Link to="/" className="text-sm font-semibold text-indigo-600">EventPlatform</Link>
-          <h1 className="mt-1 text-2xl font-bold text-gray-900">
+          <Link to="/" className="inline-flex items-center gap-2 text-sm font-bold text-slate-900">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-xs text-white shadow-sm shadow-indigo-500/25">
+              ✦
+            </span>
+            <span>EventPlatform</span>
+          </Link>
+          <h1 className="mt-4 text-2xl font-bold text-slate-900">
             {finishingProfile ? 'Complete your organization' : 'Create your organization'}
           </h1>
-          <p className="text-sm text-gray-500">Set up your organization profile to host events.</p>
+          <p className="mt-1 text-sm text-slate-500">Set up your organization profile to host events.</p>
         </div>
 
         {finishingProfile && (

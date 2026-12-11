@@ -118,9 +118,13 @@ export default function AdminDashboard() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">Platform Overview</h1>
-        <p className="text-sm text-gray-500">Manage organizations, moderate events, and track platform registrations.</p>
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 p-6 text-white shadow-lg sm:p-8">
+        <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-indigo-500/20 blur-2xl" />
+        <div className="relative">
+          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-300">Administration</p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Platform Overview</h1>
+          <p className="mt-1 text-sm text-slate-300">Manage organizations, moderate events, and track platform registrations.</p>
+        </div>
       </div>
 
       <ErrorAlert message={error} />
@@ -134,7 +138,7 @@ export default function AdminDashboard() {
         </section>
       )}
 
-      <div className="flex gap-2 border-b border-gray-200 pb-3">
+      <div className="flex gap-2 border-b border-slate-200 pb-3">
         {[
           { id: 'organizations', label: `Organizations (${orgs.length})` },
           { id: 'events', label: `Events (${events.length})` },
@@ -142,8 +146,10 @@ export default function AdminDashboard() {
           <button
             key={item.id}
             onClick={() => setTab(item.id)}
-            className={`rounded-lg px-4 py-2 text-sm font-medium ${
-              tab === item.id ? 'bg-slate-900 text-white' : 'bg-white text-gray-600 hover:bg-gray-100'
+            className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+              tab === item.id
+                ? 'bg-slate-900 text-white shadow-sm'
+                : 'bg-white text-slate-600 ring-1 ring-slate-200/80 hover:bg-slate-100'
             }`}
           >
             {item.label}

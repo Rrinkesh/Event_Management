@@ -55,14 +55,16 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-900 px-4 py-10">
-      <form onSubmit={handleSubmit} noValidate className="w-full max-w-sm space-y-5 rounded-2xl bg-white p-6 shadow-lg sm:p-8">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 px-4 py-10">
+      <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-indigo-500/20 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-violet-500/20 blur-3xl" />
+      <form onSubmit={handleSubmit} noValidate className="relative w-full max-w-sm space-y-5 rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-white/10 sm:p-8">
         <div>
-          <span className="inline-block rounded bg-indigo-100 px-2 py-0.5 text-xs font-semibold text-indigo-700">
-            Platform Admin
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+            ✦ Platform Admin
           </span>
-          <h1 className="mt-2 text-2xl font-bold text-gray-900">Admin sign in</h1>
-          <p className="text-sm text-gray-500">Manage organizations, events, and moderation.</p>
+          <h1 className="mt-3 text-2xl font-bold text-slate-900">Admin sign in</h1>
+          <p className="mt-1 text-sm text-slate-500">Manage organizations, events, and moderation.</p>
         </div>
 
         <ErrorAlert message={error} />

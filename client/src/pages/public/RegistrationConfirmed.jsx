@@ -21,57 +21,65 @@ export default function RegistrationConfirmed() {
   const { registrationId, eventTitle, ticketName, startsAt, qrCodeDataUrl } = state;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-10">
-      <div className="w-full max-w-md space-y-6 rounded-xl bg-white p-8 text-center shadow">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-2xl text-green-600">
-          ✓
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-indigo-50/40 to-emerald-50/40 px-4 py-10">
+      <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-emerald-200/30 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-indigo-200/30 blur-3xl" />
+
+      <div className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl shadow-slate-200/70 ring-1 ring-slate-200/75">
+        <div className="bg-gradient-to-r from-indigo-600 via-violet-600 to-emerald-600 px-6 py-7 text-center text-white">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-white/20 text-xl font-bold ring-1 ring-white/30 backdrop-blur-sm">
+            ✓
+          </div>
+          <h1 className="mt-3 text-2xl font-bold tracking-tight">You are registered!</h1>
+          <p className="mt-1 text-xs text-indigo-50/90">Your unique pass ID and QR ticket have been emailed to you.</p>
         </div>
 
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">You are registered</h1>
-          <p className="mt-1 text-sm text-gray-500">Your unique ID and QR ticket have been emailed to you.</p>
+        <div className="space-y-6 p-6 text-center sm:p-8">
+          {qrCodeDataUrl && (
+            <div className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5">
+              <img
+                src={qrCodeDataUrl}
+                alt={`QR ticket for ${registrationId}`}
+                className="h-44 w-44 rounded-xl bg-white p-2.5 shadow-sm ring-1 ring-slate-200/60"
+              />
+              <p className="rounded-full bg-indigo-50 px-3 py-1 font-mono text-xs font-bold tracking-wide text-indigo-700">
+                {registrationId}
+              </p>
+              <a
+                href={qrCodeDataUrl}
+                download={`${registrationId}-ticket.png`}
+                className={`${buttonPrimary} inline-block text-sm`}
+              >
+                Download QR Ticket
+              </a>
+            </div>
+          )}
+
+          <div className="relative border-t border-dashed border-slate-200 pt-5">
+            <dl className="space-y-3 rounded-2xl bg-slate-50 p-4 text-left text-sm">
+              <div className="flex justify-between gap-4">
+                <dt className="text-slate-500">Event</dt>
+                <dd className="text-right font-semibold text-slate-900">{eventTitle}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-slate-500">Ticket</dt>
+                <dd className="font-semibold text-slate-900">{ticketName}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-slate-500">Starts</dt>
+                <dd className="text-right font-semibold text-slate-900">{formatDateTime(startsAt)}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-slate-500">Registration ID</dt>
+                <dd className="font-mono font-bold text-indigo-700">{registrationId}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <Link to={`/event/${slug}`} className="inline-block text-sm font-semibold text-indigo-600 hover:text-indigo-700">
+            ← Back to event page
+          </Link>
         </div>
-
-        {qrCodeDataUrl && (
-          <div className="flex flex-col items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 p-5">
-            <img
-              src={qrCodeDataUrl}
-              alt={`QR ticket for ${registrationId}`}
-              className="h-44 w-44 rounded-lg bg-white p-2 shadow-sm"
-            />
-            <p className="font-mono text-sm font-semibold text-indigo-700">{registrationId}</p>
-            <a
-              href={qrCodeDataUrl}
-              download={`${registrationId}-ticket.png`}
-              className={`${buttonPrimary} inline-block text-sm`}
-            >
-              Download QR Ticket
-            </a>
-          </div>
-        )}
-
-        <dl className="space-y-3 rounded-lg bg-gray-50 p-4 text-left text-sm">
-          <div className="flex justify-between gap-4">
-            <dt className="text-gray-500">Event</dt>
-            <dd className="text-right font-medium text-gray-900">{eventTitle}</dd>
-          </div>
-          <div className="flex justify-between gap-4">
-            <dt className="text-gray-500">Ticket</dt>
-            <dd className="font-medium text-gray-900">{ticketName}</dd>
-          </div>
-          <div className="flex justify-between gap-4">
-            <dt className="text-gray-500">Starts</dt>
-            <dd className="text-right font-medium text-gray-900">{formatDateTime(startsAt)}</dd>
-          </div>
-          <div className="flex justify-between gap-4">
-            <dt className="text-gray-500">Registration ID</dt>
-            <dd className="font-mono font-semibold text-indigo-700">{registrationId}</dd>
-          </div>
-        </dl>
-
-        <Link to={`/event/${slug}`} className="inline-block text-sm text-indigo-600 underline">
-          Back to event page
-        </Link>
       </div>
     </div>
   );
