@@ -2,9 +2,9 @@
 
 A full-stack web application where organizations sign up, create events, build custom public landing pages, collect free participant registrations with QR tickets, and manage attendees from a dashboard—plus a platform admin panel for moderation.
 
-- **Live App:** `https://[your-app].vercel.app`
-- **API Health:** `https://[your-api].onrender.com/api/health`
-- **Demo Video:** `[add link before submission]`
+- **Live App:** `https://event-management-1x8xputuu-rinkesh-bhati-s-projects.vercel.app/`
+- **API Health:** `https://event-management-e0dm.onrender.com/api/health`
+- **Demo Video:** ``
 
 ---
 
