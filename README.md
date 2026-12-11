@@ -164,16 +164,8 @@ erDiagram
 
 
 
-## 6. Known Issues
-- **Confirmation page refresh:** `/event/:slug/confirmed` reads ticket/QR data from router state, so refreshing the page shows a fallback message directing the user to their confirmation email.
-- **Editing saved option lists:** Removing an option from a previously saved dropdown, radio, or checkbox field does not rewrite historical registration answers.
-- **URL validation scope:** Sponsor, venue map, and contact website links are checked for `http(s)://` on the frontend before rendering; the backend stores section `content` as flexible JSON.
-- **Search scaling:** Participant search uses case-insensitive regex queries, which works well for small/medium events but should use a MongoDB text index at large scale.
-- **Free-tier cold starts:** On Render's free tier, the API sleeps after ~15 minutes of inactivity and may take ~30 seconds on the first wake-up request.
 
----
-
-## 7. Assumptions Made
+## 6. Assumptions Made
 
 - **Unique participant email per event:** Email is used to prevent duplicate registrations within a single event; the same email can register for different events.
 - **Timezones:** Event and registration timestamps are entered in the organizer's local timezone and stored as UTC ISO dates on the server.
