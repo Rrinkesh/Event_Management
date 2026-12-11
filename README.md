@@ -42,7 +42,7 @@ Fill in `server/.env`:
 - `MONGO_URI` (MongoDB Atlas connection string)
 - `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`
 - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
-- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` *(optional; skips email if omitted)*
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` *
 - `ADMIN_EMAILS` *(comma-separated admin emails, e.g. `23001001099rinkesh@dcrustm.org`)*
 
 Start the backend:
