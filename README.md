@@ -4,7 +4,8 @@ A full-stack web application where organizations sign up, create events, build c
 
 - **Live App:** `https://event-management-red-six.vercel.app/`
 - **API Health:** `https://event-management-e0dm.onrender.com/api/health`
-- **Demo Video:** `https://drive.google.com/file/d/12tkxKfsNJdxakBgKUIK_ZCTbwDNVcGri/view?usp=drive_link`
+- **Demo Long  Video:** `https://drive.google.com/file/d/12tkxKfsNJdxakBgKUIK_ZCTbwDNVcGri/view?usp=sharing`
+- **Short Video** `https://drive.google.com/file/d/1_NoSc36Zb_qxos-eAaYSovbRu1iX1V49/view?usp=drive_link`
 
 ---
 
