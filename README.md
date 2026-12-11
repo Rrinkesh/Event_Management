@@ -172,3 +172,5 @@ erDiagram
 - **Locked field keys/types:** Once a registration form field is saved, its `key` and `type` are locked in the UI to keep existing answers and CSV export columns consistent.
 - **Email verification:** Organizations sign in immediately after Firebase registration without blocking on email-verification links.
 - **Video banner size limit:** Banner uploads (image or video) are capped at **50 MB**; logos are capped at **5 MB** (`JPG`, `PNG`, or `WEBP`).
+## 7. Mail Output
+<img width="1213" height="593" alt="image" src="https://github.com/user-attachments/assets/60545f6c-3a14-47fd-9619-ca95b08d5ea8" />
